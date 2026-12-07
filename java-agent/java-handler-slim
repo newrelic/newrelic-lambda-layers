@@ -16,6 +16,12 @@ if [ -z "${NEW_RELIC_CLASS_TRANSFORMER_AWS_LAMBDA_JAVA_CORE_ENABLED}" ]; then
   log_debug "Setting NEW_RELIC_CLASS_TRANSFORMER_AWS_LAMBDA_JAVA_CORE_ENABLED to be true"
 fi
 
+# Resets trace and span ID state after a SnapStart restore so restored environments don't share IDs
+if [ -z "${NEW_RELIC_CLASS_TRANSFORMER_AWS_LAMBDA_JAVA_RUNTIME_INTERFACE_CLIENT_ENABLED}" ]; then
+  export NEW_RELIC_CLASS_TRANSFORMER_AWS_LAMBDA_JAVA_RUNTIME_INTERFACE_CLIENT_ENABLED=true
+  log_debug "Setting NEW_RELIC_CLASS_TRANSFORMER_AWS_LAMBDA_JAVA_RUNTIME_INTERFACE_CLIENT_ENABLED to be true"
+fi
+
 ARGS=("${ARGS[0]}" "${EXTRA_ARGS[@]}" "${ARGS[@]:1}")
 
 exec "${ARGS[@]}"
