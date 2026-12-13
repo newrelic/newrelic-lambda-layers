@@ -38,7 +38,6 @@ const handlerAndPath = [
 ]
 
 tap.test('CJS Edge Cases', (t) => {
-  t.autoend()
   let testIndex = 0
   t.beforeEach((t) => {
     t.context.originalEnv = { ...process.env }

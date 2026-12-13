@@ -4,8 +4,7 @@ const tap = require('tap')
 const proxyquire = require('proxyquire').noCallThru().noPreserveCache()
 const utils = require('@newrelic/test-utilities')
 
-tap.test('Layer Handler - LMI worker_threads default (CJS)', (t) => {
-  t.autoend()
+tap.test('Layer Handler - LMI worker_threads default (CJS)', async (t) => {
 
   t.beforeEach((t) => {
     t.context.originalEnv = { ...process.env }

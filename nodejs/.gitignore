@@ -62,6 +62,9 @@ typings/
 
 dist/
 .env
+
+# tap v21 run artifacts
+.tap/
 /.idea/.gitignore
 /.idea/mainland-layer.iml
 /.idea/misc.xml

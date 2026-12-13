@@ -32,8 +32,7 @@ const testCases = [
   },
 ]
 
-tap.test('Early-throwing ESM Edge Cases', (t) => {
-  t.autoend()
+tap.test('Early-throwing ESM Edge Cases', async (t) => {
 
   t.beforeEach(async(t) => {
     t.context.originalEnv = { ...process.env }

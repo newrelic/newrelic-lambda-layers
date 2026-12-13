@@ -4,8 +4,7 @@ const tap = require('tap')
 const proxyquire = require('proxyquire').noCallThru().noPreserveCache()
 const utils = require('@newrelic/test-utilities')
 
-tap.test('Layer Handler - CJS Function', (t) => {
-  t.autoend()
+tap.test('Layer Handler - CJS Function', async (t) => {
 
   t.beforeEach((t) => {
     t.context.originalEnv = { ...process.env }

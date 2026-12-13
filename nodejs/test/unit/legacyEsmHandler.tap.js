@@ -4,8 +4,7 @@ const tap = require('tap')
 const proxyquire = require('proxyquire').noCallThru().noPreserveCache()
 const utils = require('@newrelic/test-utilities')
 
-tap.test('Legacy Layer Handler - ESM Function', (t) => {
-  t.autoend()
+tap.test('Legacy Layer Handler - ESM Function', async (t) => {
   t.beforeEach((t) => {
     t.context.originalEnv = { ...process.env }
     process.env.NEW_RELIC_USE_ESM = 'true'
