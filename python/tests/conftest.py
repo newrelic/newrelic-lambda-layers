@@ -6,7 +6,7 @@ import pytest
 
 
 CWD = os.path.dirname(__file__)
-SERVERLESS = os.path.realpath(os.path.join(CWD, "../node_modules/serverless/bin/serverless.js"))
+SERVERLESS = os.path.realpath(os.path.join(CWD, "../node_modules/.bin/serverless"))
 TIMEOUT=60
 
 

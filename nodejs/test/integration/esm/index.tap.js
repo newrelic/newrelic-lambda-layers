@@ -3,7 +3,7 @@ import fetch from 'node-fetch'
 import { startSlsOffline, stopSlsOffline } from '../helpers.cjs'
 const BASE_URL = 'http://localhost:3000'
 
-tap.test('ESM Handler Integration Tests', (t) => {
+tap.test('ESM Handler Integration Tests', async(t) => {
   t.before(async() => {
     await startSlsOffline()
   })
