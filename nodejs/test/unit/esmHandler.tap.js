@@ -4,8 +4,7 @@ const tap = require('tap')
 const utils = require('@newrelic/test-utilities')
 const td = require('testdouble')
 
-tap.test('Layer Handler - ESM Function', async (t) => {
-
+tap.test('Layer Handler - ESM Function', async(t) => {
   t.beforeEach(async(t) => {
     const originalEnv = { ...process.env }
     process.env.NEW_RELIC_LAMBDA_HANDLER = 'test/unit/fixtures/esm/handler.handler'

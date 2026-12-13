@@ -6,7 +6,6 @@ const { startSlsOffline, stopSlsOffline } = require('../helpers.cjs')
 const BASE_URL = 'http://localhost:3000'
 
 tap.test('CJS Handler Integration Tests', (t) => {
-
   t.before(async() => {
     await startSlsOffline()
   })

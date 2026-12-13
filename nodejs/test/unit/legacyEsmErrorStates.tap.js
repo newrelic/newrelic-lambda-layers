@@ -38,7 +38,7 @@ const testCases = [
   },
 ]
 
-tap.test('Early-throwing ESM Edge Cases', async (t) => {
+tap.test('Early-throwing ESM Edge Cases', async(t) => {
   t.beforeEach((t) => {
     t.context.originalEnv = { ...process.env }
     process.env.NEW_RELIC_USE_ESM = 'true'
