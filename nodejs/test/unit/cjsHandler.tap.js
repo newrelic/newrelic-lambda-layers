@@ -12,7 +12,7 @@ tap.test('Layer Handler - CJS Function', async (t) => {
     process.env.NEW_RELIC_LAMBDA_HANDLER = 'test/unit/fixtures/cjs/handler.handler'
     process.env.AWS_LAMBDA_FUNCTION_NAME = 'testFn'
 
-    const helper = utils.TestAgent.makeInstrumented()
+    const helper = utils.TestAgent.makeFullyInstrumented()
 
     const newrelic = helper.getAgentApi()
 

@@ -39,7 +39,7 @@ tap.test('Early-throwing ESM Edge Cases', async (t) => {
     process.env.LAMBDA_TASK_ROOT = './'
     process.env.NEW_RELIC_SERVERLESS_MODE_ENABLED = 'true' // only need to check this once.
 
-    const helper = utils.TestAgent.makeInstrumented()
+    const helper = utils.TestAgent.makeFullyInstrumented()
     const newrelic = helper.getAgentApi()
     await td.replaceEsm('newrelic', {}, newrelic)
 

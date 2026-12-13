@@ -13,7 +13,7 @@ tap.test('Layer Handler - LMI worker_threads default (ESM)', async (t) => {
     process.env.AWS_LAMBDA_INITIALIZATION_TYPE = 'lambda-managed-instances'
     delete process.env.NEW_RELIC_WORKER_THREADS_ENABLED
 
-    const helper = utils.TestAgent.makeInstrumented()
+    const helper = utils.TestAgent.makeFullyInstrumented()
     await td.replaceEsm('newrelic', {}, helper.getAgentApi())
 
     await import('../../esm.mjs')

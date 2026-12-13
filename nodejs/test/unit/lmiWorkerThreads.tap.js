@@ -12,7 +12,7 @@ tap.test('Layer Handler - LMI worker_threads default (CJS)', async (t) => {
     process.env.NEW_RELIC_LAMBDA_HANDLER = 'test/unit/fixtures/cjs/handler.handler'
     process.env.AWS_LAMBDA_FUNCTION_NAME = 'testFn'
 
-    t.context.helper = utils.TestAgent.makeInstrumented()
+    t.context.helper = utils.TestAgent.makeFullyInstrumented()
   })
 
   t.afterEach((t) => {
