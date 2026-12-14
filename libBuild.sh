@@ -405,7 +405,11 @@ function publish_staging_layer {
 
     echo "Staged ${staging_layer_name}:${layer_version}" >&2
     account_id=$(aws sts get-caller-identity --query Account --output text)
-    echo "arn:aws:lambda:${STAGING_REGION}:${account_id}:layer:${staging_layer_name}:${layer_version}"
+    partition="aws"
+    if [[ "${STAGING_REGION}" == us-gov-* ]]; then
+        partition="aws-us-gov"
+    fi
+    echo "arn:${partition}:lambda:${STAGING_REGION}:${account_id}:layer:${staging_layer_name}:${layer_version}"
 }
 
 # Delete a staging layer version (best-effort; never fails the caller).
