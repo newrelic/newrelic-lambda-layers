@@ -4,15 +4,13 @@ const tap = require('tap')
 const utils = require('@newrelic/test-utilities')
 const td = require('testdouble')
 
-tap.test('Layer Handler - ESM Function', (t) => {
-  t.autoend()
-
+tap.test('Layer Handler - ESM Function', async(t) => {
   t.beforeEach(async(t) => {
     const originalEnv = { ...process.env }
     process.env.NEW_RELIC_LAMBDA_HANDLER = 'test/unit/fixtures/esm/handler.handler'
     process.env.AWS_LAMBDA_FUNCTION_NAME = 'testFn'
 
-    const helper = utils.TestAgent.makeInstrumented()
+    const helper = utils.TestAgent.makeFullyInstrumented()
 
     const newrelic = helper.getAgentApi()
     await td.replaceEsm('newrelic', {}, newrelic)

@@ -38,7 +38,6 @@ const handlerAndPath = [
 ]
 
 tap.test('CJS Edge Cases', (t) => {
-  t.autoend()
   let testIndex = 0
   t.beforeEach((t) => {
     t.context.originalEnv = { ...process.env }
@@ -54,7 +53,7 @@ tap.test('CJS Edge Cases', (t) => {
     }
     testIndex++
 
-    const helper = utils.TestAgent.makeInstrumented()
+    const helper = utils.TestAgent.makeFullyInstrumented()
 
     // Some loading-related errors happen early; to test these, we have to wrap
     // in the test assertion, so we can compare the surfaced error to what we expect.

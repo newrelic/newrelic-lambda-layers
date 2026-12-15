@@ -5,9 +5,7 @@ const fetch = require('node-fetch')
 const { startSlsOffline, stopSlsOffline } = require('../helpers.cjs')
 const BASE_URL = 'http://localhost:3000'
 
-tap.test('CJS Handler Integration Tests', (t) => {
-  t.autoend()
-
+tap.test('CJS Handler Integration Tests', async(t) => {
   t.before(async() => {
     await startSlsOffline()
   })

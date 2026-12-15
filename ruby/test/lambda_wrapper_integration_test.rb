@@ -16,7 +16,7 @@ class LambdaWrapperIntegrationTest < Minitest::Test
   METADATA_PATTERN = /"agent_language":"ruby"/
   SERVERLESS_ROOT = 'test/support'
   SERVERLESS_OUTPUT_FILE = 'serverless_log'
-  SERVERLESS_CMD = "cd #{SERVERLESS_ROOT} && node_modules/serverless/bin/serverless.js " \
+  SERVERLESS_CMD = "cd #{SERVERLESS_ROOT} && node_modules/.bin/serverless " \
                    "offline start >#{SERVERLESS_OUTPUT_FILE} 2>&1".freeze
   SERVERLESS_URI = URI('http://localhost:3000/dev')
 
@@ -25,7 +25,7 @@ class LambdaWrapperIntegrationTest < Minitest::Test
     @serverless_pid = nil
     @serverless_thread = Thread.new { @serverless_pid = Process.spawn(SERVERLESS_CMD) }
     puts 'Giving the serverless process time to start...'
-    sleep 10
+    sleep 30
   end
 
   def teardown

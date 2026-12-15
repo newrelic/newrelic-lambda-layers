@@ -1,5 +1,5 @@
 service: integration-tests
-frameworkVersion: '3'
+frameworkVersion: '4'
 
 custom:
   NODE_RUNTIME: ${env:NODE_RUNTIME, 'nodejs22.x'}

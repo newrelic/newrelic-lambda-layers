@@ -4,16 +4,14 @@ const tap = require('tap')
 const proxyquire = require('proxyquire').noCallThru().noPreserveCache()
 const utils = require('@newrelic/test-utilities')
 
-tap.test('Layer Handler - LMI worker_threads default (CJS)', (t) => {
-  t.autoend()
-
+tap.test('Layer Handler - LMI worker_threads default (CJS)', async(t) => {
   t.beforeEach((t) => {
     t.context.originalEnv = { ...process.env }
     process.env.NEW_RELIC_USE_ESM = 'false'
     process.env.NEW_RELIC_LAMBDA_HANDLER = 'test/unit/fixtures/cjs/handler.handler'
     process.env.AWS_LAMBDA_FUNCTION_NAME = 'testFn'
 
-    t.context.helper = utils.TestAgent.makeInstrumented()
+    t.context.helper = utils.TestAgent.makeFullyInstrumented()
   })
 
   t.afterEach((t) => {

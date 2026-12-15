@@ -8,11 +8,13 @@ exports.startSlsOffline = async function startSlsOffline() {
   return new Promise((resolve) => {
     slsOfflineProcess = spawn("serverless", ["offline", "start"], {cwd: __dirname})
 
-    slsOfflineProcess.stderr.on('data', (err) => {
-      if (err.toString().includes('Server ready:')) {
+    const onData = (data) => {
+      if (data.toString().includes('Server ready:')) {
         resolve(slsOfflineProcess)
       }
-    })
+    }
+    slsOfflineProcess.stdout.on('data', onData)
+    slsOfflineProcess.stderr.on('data', onData)
   })
 }
 

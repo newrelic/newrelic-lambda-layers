@@ -38,15 +38,14 @@ const testCases = [
   },
 ]
 
-tap.test('Early-throwing ESM Edge Cases', (t) => {
-  t.autoend()
+tap.test('Early-throwing ESM Edge Cases', async(t) => {
   t.beforeEach((t) => {
     t.context.originalEnv = { ...process.env }
     process.env.NEW_RELIC_USE_ESM = 'true'
     process.env.LAMBDA_TASK_ROOT = './'
     process.env.NEW_RELIC_SERVERLESS_MODE_ENABLED = 'true' // only need to check this once.
 
-    t.context.helper = utils.TestAgent.makeInstrumented()
+    t.context.helper = utils.TestAgent.makeFullyInstrumented()
   })
 
   t.afterEach((t) => {
